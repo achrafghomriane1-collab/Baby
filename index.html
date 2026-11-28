@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Özür Dilerim Bebşko ❤️</title>
+<title>Bebşko İçin Özel Aşk Sınavı ❤️</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Dancing+Script:wght@700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Quicksand', sans-serif;
-    background: linear-gradient(135deg, #ffe6eb 0%, #ffd1dc 100%);
+    background: linear-gradient(135deg, #ffe6eb 0%, #ffc2d1 100%);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -18,34 +18,73 @@
     color: #5a2a38;
   }
   .card {
-    background: rgba(255, 255, 255, 0.94);
-    width: 90%;
-    max-width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    width: 92%;
+    max-width: 410px;
     border-radius: 28px;
-    padding: 32px 24px;
+    padding: 28px 22px;
     text-align: center;
-    box-shadow: 0 15px 35px rgba(214, 77, 114, 0.22);
+    box-shadow: 0 15px 35px rgba(214, 77, 114, 0.25);
     border: 2px solid #fff;
+    position: relative;
+    z-index: 5;
+  }
+  .progress-wrap {
+    width: 100%; height: 8px; background: #ffe5ec;
+    border-radius: 10px; margin-bottom: 20px; overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%; width: 8%;
+    background: linear-gradient(90deg, #ff6b8b, #ff8e53);
+    transition: width 0.4s ease;
   }
   .step { display: none; animation: fadeIn 0.5s ease forwards; }
   .step.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-  .emoji-big { font-size: 56px; margin-bottom: 16px; display: inline-block; }
-  h2 { font-size: 22px; margin-bottom: 12px; color: #d64d72; }
-  p { font-size: 16px; line-height: 1.6; margin-bottom: 24px; color: #6e3b49; }
+  .emoji-big { font-size: 52px; margin-bottom: 12px; display: inline-block; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .badge {
+    display: inline-block; background: #ffe5ec; color: #d64d72;
+    font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+  }
+  h2 { font-size: 21px; margin-bottom: 12px; color: #d64d72; }
+  p { font-size: 15.5px; line-height: 1.6; margin-bottom: 20px; color: #6e3b49; }
   .btn {
     background: linear-gradient(45deg, #ff6b8b, #ff8e53);
-    color: white;
-    border: none;
-    padding: 13px 28px;
-    border-radius: 50px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(255, 107, 139, 0.35);
+    color: white; border: none; padding: 12px 26px; border-radius: 50px;
+    font-size: 15.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 107, 139, 0.35);
+    transition: all 0.25s ease; font-family: inherit;
   }
+  .btn:active { transform: scale(0.95); }
+  .opt-btn {
+    display: block; width: 100%; background: #fff5f7; color: #d64d72;
+    border: 1.5px solid #ffb3c1; padding: 12px; border-radius: 16px;
+    font-size: 15px; font-weight: 700; margin-bottom: 10px; cursor: pointer;
+    transition: all 0.2s; font-family: inherit;
+  }
+  .opt-btn:hover { background: #ffe5ec; }
+  .feedback {
+    font-size: 14.5px; font-weight: 700; color: #d6336c;
+    min-height: 26px; margin-top: 10px; line-height: 1.4;
+  }
+  .dodge-area {
+    display: flex; justify-content: center; align-items: center; gap: 12px;
+    min-height: 95px; position: relative; flex-wrap: wrap;
+  }
+  .btn-no {
+    background: #adb5bd; color: white; border: none; padding: 10px 20px;
+    border-radius: 50px; font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: transform 0.2s ease; font-family: inherit;
+  }
+  .hearts-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .heart-card {
+    background: #fff5f7; border: 1.5px dashed #ff8fa3; border-radius: 16px;
+    padding: 14px; cursor: pointer; transition: all 0.3s; font-weight: 600; font-size: 14.5px;
+  }
+  .heart-card.opened { background: #ffe5ec; border-style: solid; color: #5a2a38; }
   .envelope {
-    width: 140px; height: 95px; background: #ff758f; margin: 20px auto 28px;
+    width: 140px; height: 95px; background: #ff758f; margin: 18px auto 24px;
     border-radius: 12px; position: relative; display: flex; justify-content: center; align-items: center; cursor: pointer;
   }
   .envelope::before {
@@ -53,59 +92,278 @@
     border-left: 70px solid transparent; border-right: 70px solid transparent; border-top: 52px solid #ff4d6d;
   }
   .heart-seal { font-size: 32px; z-index: 2; }
-  .letter-box { background: #fff9fa; border: 1.5px dashed #ffb3c1; border-radius: 18px; padding: 20px; margin-bottom: 20px; }
-  .signature { font-family: 'Dancing Script', cursive; font-size: 28px; color: #d64d72; margin-top: 12px; }
+  .letter-box {
+    background: #fff9fa; border: 1.5px dashed #ffb3c1; border-radius: 18px;
+    padding: 18px; margin-bottom: 18px; min-height: 150px;
+    width: 100%; overflow: hidden;
+  }
+  #typedText {
+    margin-bottom: 8px; font-weight: 500; font-size: 15px; line-height: 1.6;
+    white-space: normal; word-wrap: break-word; overflow-wrap: break-word;
+  }
+  .signature { font-family: 'Dancing Script', cursive; font-size: 28px; color: #d64d72; margin-top: 10px; }
   .photo-img {
-    width: 160px; height: 160px; margin: 0 auto 16px; border-radius: 50%;
+    width: 155px; height: 155px; margin: 0 auto 14px; border-radius: 50%;
     object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(214, 77, 114, 0.25);
   }
+  .loader {
+    width: 48px; height: 48px; border: 5px solid #ffe5ec; border-top: 5px solid #ff6b8b;
+    border-radius: 50%; animation: spin 1s linear infinite; margin: 20px auto;
+  }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
   .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  .music-btn {
+    position: fixed; top: 14px; right: 14px; background: rgba(255,255,255,0.9);
+    border: 1.5px solid #ffb3c1; border-radius: 50%; width: 42px; height: 42px;
+    font-size: 18px; cursor: pointer; z-index: 20; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
 </style>
 </head>
 <body>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <div class="floating-hearts" id="hearts"></div>
+
 <div class="card">
+  <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+
+  <!-- المرحلة 1: البداية -->
   <div class="step active" id="step1">
     <div class="emoji-big">🥺</div>
+    <div class="badge">Aşk Sınavı Başlıyor</div>
     <h2>Merhaba Bebşko...</h2>
-    <p>Sana söylemem gereken çok önemli bir şey var. Lütfen sonuna kadar oku olur mu?</p>
-    <button class="btn" onclick="nextStep(2)">Devam Et ✨</button>
+    <p>Sana özel küçük bir sınav hazırladım. Müziği dinle ve kalbinle cevap ver, olur mu? ❤️</p>
+    <button class="btn" onclick="startQuiz()">Sınava Başla ✨</button>
   </div>
+
+  <!-- المرحلة 2: السؤال الأول -->
   <div class="step" id="step2">
-    <div class="emoji-big">💌</div>
-    <h2>Sana Bir Mektubum Var</h2>
-    <p>Kalbimden gelen bu küçük mektubu açmak için mühre dokun...</p>
-    <div class="envelope" onclick="nextStep(3)"><div class="heart-seal">❤️</div></div>
-    <button class="btn" onclick="nextStep(3)">Mektubu Aç</button>
+    <div class="badge">Soru 1 / 6</div>
+    <h2>Dünyanın en güzel ve en tatlı kızı kimdir? 👑</h2>
+    <button class="opt-btn" onclick="ans1()">A) Bebşko 💖</button>
+    <button class="opt-btn" onclick="ans1()">B) Yine Bebşko 🥰</button>
+    <button class="opt-btn" onclick="ans1()">C) Tabii ki Bebşko 🌹</button>
+    <div class="feedback" id="fb1"></div>
   </div>
+
+  <!-- المرحلة 3: السؤال الثاني (كثيراً تهرب، بلا حدود تكبر) -->
   <div class="step" id="step3">
+    <div class="badge">Soru 2 / 6</div>
+    <h2>Beni ne kadar seviyorsun? 💕</h2>
+    <p style="font-size: 14px; margin-bottom: 10px;">Doğru cevabı seçmeye çalış bakalım...</p>
+    <div class="dodge-area">
+      <button class="btn-no" id="noLoveBtn" ontouchstart="dodgeLove()" onmouseover="dodgeLove()" onclick="dodgeLove()">Çok</button>
+      <button class="btn" id="yesLoveBtn" onclick="ans2()">Sınırsızca ❤️</button>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- المرحلة 4: السؤال الثالث (من هي حبيبة قلبي) -->
+  <div class="step" id="step4">
+    <div class="badge">Soru 3 / 6</div>
+    <h2>Kalbimin tek sevgilisi kimdir? ❤️‍🔥</h2>
+    <button class="opt-btn" onclick="ans3()">A) Canım Bebşko'm 💖</button>
+    <button class="opt-btn" onclick="ans3()">B) Sadece Bebşko 🥰</button>
+    <button class="opt-btn" onclick="ans3()">C) Her şeyim Bebşko 🌹</button>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- المرحلة 5: السؤال الرابع (من تملك أجمل ضحكة في العالم) -->
+  <div class="step" id="step5">
+    <div class="badge">Soru 4 / 6</div>
+    <h2>Dünyanın en güzel gülüşüne kim sahip? 😊✨</h2>
+    <button class="opt-btn" onclick="ans4()">A) Gülüşüyle kalbimi eriten Bebşko 😍</button>
+    <button class="opt-btn" onclick="ans4()">B) Tabii ki Bebşko 💕</button>
+    <button class="opt-btn" onclick="ans4()">C) Dünyamın güneşi Bebşko ☀️</button>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- المرحلة 6: السؤال الخامس (من تملك أحلى عينين) -->
+  <div class="step" id="step6">
+    <div class="badge">Soru 5 / 6</div>
+    <h2>Dünyanın en güzel gözlerine kim sahip? 👀💖</h2>
+    <button class="opt-btn" onclick="ans5()">A) Gözlerinde kaybolduğum Bebşko 🥺</button>
+    <button class="opt-btn" onclick="ans5()">B) Bakışlarıyla büyüleyen Bebşko ✨</button>
+    <button class="opt-btn" onclick="ans5()">C) Tek kelimeyle Bebşko ❤️</button>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <!-- المرحلة 7: السؤال السادس (هل ما زلتِ غاضبة مني) -->
+  <div class="step" id="step7">
+    <div class="badge">Soru 6 / 6</div>
+    <h2>Bana hâlâ kızgın mısın Bebşko'm? 🥺</h2>
+    <div class="dodge-area">
+      <button class="btn-no" id="noAngryBtn" ontouchstart="dodgeAngry()" onmouseover="dodgeAngry()" onclick="dodgeAngry()">Evet, kızgınım</button>
+      <button class="btn" id="yesForgiveBtn" onclick="ans6()">Hayır, seni seviyorum 💖</button>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+  <!-- المرحلة 8: بطاقات الوعود الـ 3 -->
+  <div class="step" id="step8">
+    <div class="badge">Kalbimden Sözler 💌</div>
+    <h2>Sana 3 Sözüm Var</h2>
+    <p style="font-size: 14px; margin-bottom: 12px;">Devam etmek için 3 kalbe de dokunup aç:</p>
+    <div class="hearts-grid">
+      <div class="heart-card" onclick="openCard(this, '1. Seni bir daha sözlerimle asla üzmeyeceğime söz veriyorum. ❤️')">🔒 1. Sözü Aç</div>
+      <div class="heart-card" onclick="openCard(this, '2. Sen benim hayatımdaki en güzel mucizesin, iyi ki varsın. ✨')">🔒 2. Sözü Aç</div>
+      <div class="heart-card" onclick="openCard(this, '3. Ne olursa olsun kalbim hep seninle atacak Bebşko. 💕')">🔒 3. Sözü Aç</div>
+    </div>
+    <button class="btn" id="cardsNextBtn" style="display:none;" onclick="startCalculating()">Değerlendirmeye Geç 🎯</button>
+  </div>
+
+  <!-- المرحلة 9: مرحلة التقييم -->
+  <div class="step" id="step9">
+    <div class="loader"></div>
+    <h2>Cevapların Değerlendiriliyor...</h2>
+    <p>Kalbinin güzelliği ölçülüyor, lütfen bekle... ✨</p>
+  </div>
+
+  <!-- المرحلة 10: النتيجة والظرف المغلق -->
+  <div class="step" id="step10">
+    <div class="badge">Sınav Sonucu: 100 / 100 🏆</div>
+    <h2>Tebrikler Bebşko!</h2>
+    <p>Achraf'ın kalbini sonsuza dek kazandın. Şimdi özel özür mektubunu aç:</p>
+    <div class="envelope" onclick="openFinalLetter()"><div class="heart-seal">❤️</div></div>
+    <button class="btn" onclick="openFinalLetter()">Mektubu Oku 💌</button>
+  </div>
+
+  <!-- المرحلة 11: رسالة الاعتذار وصورتكما -->
+  <div class="step" id="step11">
+    <img src="Snapchat-1697175922.jpg" class="photo-img" alt="Bebşko & Achraf">
     <div class="letter-box">
       <h2>Canım Bebşko'm ❤️</h2>
-      <p style="margin-bottom: 10px; font-weight: 500;">
-        Sözlerimle seni her zaman üzdüğüm için çok üzgünüm. Senden tüm kalbimle özür dilerim. Sen benim sahip olduğum en değerli şeysin, seni çok seviyorum.
-      </p>
+      <p id="typedText"></p>
       <div class="signature">- Achraf</div>
     </div>
-    <button class="btn" onclick="nextStep(4); celebrate();">Beni Affettin mi? 💕</button>
-  </div>
-  <div class="step" id="step4">
-    <img src="Snapchat-1697175922.jpg" class="photo-img" alt="Bebşko & Achraf">
-    <h2>Seni Çok Seviyorum Bebşko!</h2>
-    <p>İyi ki varsın, her şeyimsin. ❤️✨</p>
-    <button class="btn" onclick="celebrate()">Kalp Gönder 💖</button>
+    <button class="btn" onclick="celebrate()">Seni Çok Seviyorum 💖</button>
   </div>
 </div>
+
 <script>
-  function nextStep(stepNum) {
-    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-    document.getElementById('step' + stepNum).classList.add('active');
+  const music = document.getElementById('bgMusic');
+  let loveScale = 1;
+  let angryScale = 1;
+  let openedCount = 0;
+  let locked = false;
+
+  function startQuiz() {
+    music.play().catch(() => {});
+    goStep(2, 16);
   }
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play();
+      document.getElementById('musicBtn').textContent = '🎵';
+    } else {
+      music.pause();
+      document.getElementById('musicBtn').textContent = '🔇';
+    }
+  }
+
+  function goStep(num, prog) {
+    locked = false;
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + num).classList.add('active');
+    document.getElementById('pBar').style.width = prog + '%';
+  }
+
+  function ans1() {
+    if (locked) return; locked = true;
+    document.getElementById('fb1').textContent = "Doğru cevap! Zaten başka şansın yoktu 😍";
+    setTimeout(() => goStep(3, 28), 3200);
+  }
+
+  function dodgeLove() {
+    const noBtn = document.getElementById('noLoveBtn');
+    const yesBtn = document.getElementById('yesLoveBtn');
+    const x = (Math.random() - 0.5) * 160;
+    const y = (Math.random() - 0.5) * 70;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    loveScale += 0.22;
+    yesBtn.style.transform = `scale(${loveScale})`;
+    document.getElementById('fb2').textContent = "'Çok' yetmez ki, 'Sınırsızca' olmalı! 😉";
+  }
+
+  function ans2() {
+    if (locked) return; locked = true;
+    document.getElementById('fb2').textContent = "İşte benim sevgilim! Ben de seni sınırsızca seviyorum ❤️";
+    setTimeout(() => goStep(4, 40), 3200);
+  }
+
+  function ans3() {
+    if (locked) return; locked = true;
+    document.getElementById('fb3').textContent = "Evet! Kalbimin ilk ve son sahibi sensin Bebşko 💖";
+    setTimeout(() => goStep(5, 52), 3200);
+  }
+
+  function ans4() {
+    if (locked) return; locked = true;
+    document.getElementById('fb4').textContent = "Sen gülünce bütün dünyam aydınlanıyor, hiç solmasın o gülüşün 😊❤️";
+    setTimeout(() => goStep(6, 64), 3200);
+  }
+
+  function ans5() {
+    if (locked) return; locked = true;
+    document.getElementById('fb5').textContent = "O güzel gözlerine baktığımda her şeyi unutuyorum ✨😍";
+    setTimeout(() => goStep(7, 74), 3200);
+  }
+
+  function dodgeAngry() {
+    const noBtn = document.getElementById('noAngryBtn');
+    const yesBtn = document.getElementById('yesForgiveBtn');
+    const x = (Math.random() - 0.5) * 160;
+    const y = (Math.random() - 0.5) * 70;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    angryScale += 0.22;
+    yesBtn.style.transform = `scale(${angryScale})`;
+    document.getElementById('fb6').textContent = "Kızgın kalmana dayanamam, affet beni 💕";
+  }
+
+  function ans6() {
+    if (locked) return; locked = true;
+    document.getElementById('fb6').textContent = "Dünyanın en mutlu insanı yaptın beni! Seni çok seviyorum 🥰";
+    setTimeout(() => goStep(8, 82), 3200);
+  }
+
+  function openCard(el, text) {
+    if (!el.classList.contains('opened')) {
+      el.classList.add('opened');
+      el.textContent = text;
+      openedCount++;
+      if (openedCount === 3) {
+        document.getElementById('cardsNextBtn').style.display = 'inline-block';
+      }
+    }
+  }
+
+  function startCalculating() {
+    goStep(9, 90);
+    setTimeout(() => { goStep(10, 95); celebrate(); }, 3500);
+  }
+
+  function openFinalLetter() {
+    goStep(11, 100);
+    celebrate();
+    const msg = "Sözlerimle seni her zaman üzdüğüm için çok üzgünüm. Senden tüm kalbimle özür dilerim. Sen benim sahip olduğum en değerli şeysin, seni çok seviyorum.";
+    const el = document.getElementById('typedText');
+    el.textContent = "";
+    let i = 0;
+    const interval = setInterval(() => {
+      el.textContent += msg.charAt(i);
+      i++;
+      if (i >= msg.length) clearInterval(interval);
+    }, 60);
+  }
+
   function celebrate() {
     const container = document.getElementById('hearts');
     const emojis = ['❤️', '💖', '💕', '🥰', '🌹', '✨'];
     for (let i = 0; i < 35; i++) {
       const heart = document.createElement('div');
-      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       heart.style.position = 'absolute'; heart.style.left = Math.random() * 100 + 'vw'; heart.style.top = '100vh';
       heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
       heart.style.transition = `transform ${Math.random() * 2 + 2}s ease-out, opacity 2.5s`;
